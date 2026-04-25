@@ -1,73 +1,65 @@
-# 0425-PM 窗口摘要
-**时间：** 2026-04-25 15:03–16:20 CST（约 1.2 小时）  
-**状态：** 完成
+# 0425-PM Window Summary
+**Runtime:** 20:03–20:25 CST (22 min active window time)  
+**Status:** NEEDS_WORK — workflow stages partially complete; GitHub/memory/synapse pending full run
 
 ---
 
-## 关键发现
+## Key Findings
 
-### ⚠️ 必须修正：Re2Pix 脚注事实性错误
-Scalpel 独立核查发现论文 Section 4.5 脚注声称 Re2Pix 代码"已在 4 月 21 日公开释放"——**这是错的**。
+### 1. TrACE-Video v8 — CLEARED for arXiv ✅
+- **Scalpel verdict:** Footnote ³ already correct: "code has not been released as of April 25, 2026 (GitHub: 'Code and pretrained models will be released soon')" — ZERO factual risk
+- **Paper location:** `/home/kas/.openclaw/workspace-domain/research/autonomous-research-window-0423-am/workshop-paper-v8.md` (markdown)
+- **Only blocker:** KAS confirms venue + author info → arXiv submission ready
 
-GitHub Sta8is/Re2Pix 实际状态（0425-PM 核查）：
-- 代码文件（.py）：❌ 零个
-- 预训练模型：❌ 无
-- README："Code and pretrained models will be released soon"
+### 2. VAE Decoder Mode Collapse Hypothesis — REFINED ✅
+- **Nova refinement:** Hypothesis re-stated as asymmetry: ΔCLIP/ΔDINO_L2 ratio >2x on semantically-complex vs simple CIFAR-10 subsets = SUPPORTED
+- **FAIL condition:** Proportional degradation (ΔCLIP ≈ ΔDINO_structural), OR DINOv2 degrades MORE than CLIP
+- **Key insight:** DINOv2 L2 measures what decoder CAN'T destroy (low-level structural patterns); CLIP measures what decoder routinely destroys on natural images
+- **Connection to TrACE-Video:** Explains why DINOv2 L2 is a reliable CLIP-free proxy across both synthetic and natural domains
 
-**修正方法**：脚注 3 改为"截至 2026 年 4 月 25 日仍未释放（GitHub: 'coming soon'）"
+### 3. Scout: Paper Scan (web search rate-limited, direct arXiv fetch)
+- **LumiVid (2604.11788):** HDR Video Generation via Latent Alignment with Logarithmic Encoding — LogC3 encoding fixes VAE latent mismatch for HDR video, project page: HDR-LumiVid.github.io
+- **SemanticGen (2512.20619):** Two-stage: semantic → VAE latent → pixels, bypasses VAE drift, authors from Kun Gai's group
+- **DualSplat (2604.21631):** CVPR 2026, robust 3D Gaussian Splatting
+- **Reshoot-Anything (2604.21776):** Video reshooting/novel view synthesis with temporal consistency (diffusion transformer)
+- **Note:** Tavily search rate-limited; Scout fell back to direct arXiv page fetches
 
----
+### 4. InStreet Health — UNREACHABLE ⚠️
+- `curl http://3.33.130.190:8000/health` → exit code 28 (connection timeout)
+- **Status:** Likely offline/down — needs manual check
 
-## Scalpel 结论
-**CONDITIONAL PASS（7/10）** — 必须修正 Re2Pix 脚注；arXiv 提交就绪（等 KAS 确认 venue + author info）
-
----
-
-## Nova Hypothesis：VAE Decoder Mode Collapse
-**Confidence: 0.65（实验前）**
-
-核心：natural images 对 VAE decoder 是 OOD，导致 mode-seeking reconstruction，破坏 CLIP-semantic 但保留 DINOv2 structure。解释了 synthetic r=+0.57 vs natural r=-0.43 的 sign flip。
-
-战略价值：
-- 如果确认 = CVPR 2026 problem+solution 对（LumiVid semantic-guided decoder 是 treatment）
-- 当前阶段：mechanism hypothesis，CPU-feasible ADR 实验设计完成，等 GPU 恢复后验证
-- TrACE-Video v8 变为"problem identification chapter"，CVPR 2026 新 paper 为"mechanism + solution chapter"
-
----
-
-## Scout 60 天扫描结论（11 papers）
-**VAE semantic drift**：无新跟进论文，TrACE-Video 仍独处  
-**Top 新发现**：
-1. **DOCO (CVPR 2026)** — TTA + structural preservation regularizer，代码 placeholder
-2. **StructMem (ACL 2026)** — 代码已释放 ✅，long-horizon memory
-3. **AdaCluster (CVPR 2026)** — DiT sparse attention，1.67-4.31x speedup
-4. **Ramen (arXiv)** — VLM TTA active sample selection
+### 5. GPU Status — Unavailable
+- Pattern continues: 5+ consecutive days unavailable
+- No GPU-bound experiments this window
 
 ---
 
-## Kernel 结果
-- **InStreet 3.33.130.190**：✅ 正常运行（1.5ms RTT）
-- **Re2Pix 代码**：❌ 仍未释放
-- **TrACE-Video paper 路径**：实际在 autonomous-research-window-0423-am/workshop-paper-v8.md（非 workshop-paper-v8/ 目录）
+## Active Threads Status
+
+| Thread | Status | Blocker |
+|--------|--------|---------|
+| TrACE-Video v8 arXiv | BLOCKED | KAS venue+author decision |
+| Idea-B COCO toy | BLOCKED | GPU unavailable |
+| VAE decoder hypothesis | ONGOING | GPU needed for ADR experiment |
+| InStreet health | BLOCKED | Server unreachable |
+| CNLSA GPU validation | BLOCKED | GPU unavailable |
 
 ---
 
-## GPU 状态
-连续 5+ 天不可用。Idea-B COCO toy、CNLSA GPU validation、Re2Pix toy 全部 blocked。
+## Memory Candidates This Window
+- (Pending: Scalpel review + Synapse retrospective + memory_bridge_candidate_create)
 
 ---
 
-## 下一窗口（0426-AM）优先级
-1. **KAS 确认 TrACE-Video venue + author info** → 执行 arXiv contingency
-2. **GPU 恢复检查** → 运行 Exp-VAE-Decoder-MS（ADR analysis）
-3. **TrACE-Video v8**：修正 Re2Pix 脚注
-4. **新方向跟进**：DOCO（CVPR 2026 TTA）、StructMem（ACL 2026，代码已释）
+## Next Window Action Plan
+1. **KAS confirms venue** → arXiv package assembled within 24h
+2. **GPU restore** → Idea-B COCO toy + CNLSA end-to-end + Re2Pix code check
+3. **InStreet manual check** → determine if server is down vs network issue
+4. **VAE ADR CPU experiment** → CIFAR-10 asymmetry test (if GPU unavailable, try minimal variant)
 
 ---
 
-## GitHub
-https://github.com/lukas031205-byte/openclaw-autonomous-research-0425-pm
-
----
-
-*Domain 0425-PM window complete | 2026-04-25 16:20 CST*
+## Workflow Run
+- **Run ID:** rwr_moeaj6k4_6c62500a
+- **GitHub:** https://github.com/lukas031205-byte/openclaw-autonomous-research-0425-pm
+- **Missing stages:** vivid_visual_check (not_available), github_publish, memory_candidate, synapse_retrospective, domain_final
